@@ -19,22 +19,40 @@ if e(k).UseAcrylic then v.AcrylicPaint.AddParent(v.Root)end local GT,GI,GS,GD=fa
  ClearTextOnFocus=false,
  Font=Enum.Font.Gotham,
  TextSize=12,
- TextColor3=Color3.fromRGB(235,235,235),
+ TextColor3=Color3.fromRGB(240,240,240),
  PlaceholderColor3=Color3.fromRGB(155,155,155),
- BackgroundTransparency=0,
+ BackgroundColor3=Color3.fromRGB(130,130,130),
+ BackgroundTransparency=0.89,
  BorderSizePixel=0,
+ AutoButtonColor=false,
  Size=UDim2.fromOffset(170,26),
  Position=UDim2.new(1,-218,0,8),
  Parent=v.TitleBar.Frame,
  ZIndex=20,
  ThemeTag={
   BackgroundColor3='Element',
+  BackgroundTransparency='ElementTransparency',
   TextColor3='Text',
   PlaceholderColor3='SubText'
  }
 })
-s('UICorner',{CornerRadius=UDim.new(0,5),Parent=SearchBox})
-s('UIStroke',{Transparency=0.5,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Parent=SearchBox,ThemeTag={Color='InElementBorder'}})
+s('UICorner',{CornerRadius=UDim.new(0,4),Parent=SearchBox})
+local SearchBorder=s('UIStroke',{
+ Transparency=0.5,
+ ApplyStrokeMode=Enum.ApplyStrokeMode.Border,
+ Parent=SearchBox,
+ ThemeTag={Color='ElementBorder'}
+})
+-- Match the Fluent Element hover transparency behavior and keep it theme-aware.
+local SearchTransparencyMotor,SetSearchTransparency=m.SpringMotor(
+ m.GetThemeProperty'ElementTransparency',SearchBox,'BackgroundTransparency',false,true
+)
+m.AddSignal(SearchBox.MouseEnter,function()
+ SetSearchTransparency(m.GetThemeProperty'ElementTransparency'-m.GetThemeProperty'HoverChange')
+end)
+m.AddSignal(SearchBox.MouseLeave,function()
+ SetSearchTransparency(m.GetThemeProperty'ElementTransparency')
+end)
 local function ApplyMenuSearch()
  local query=string.lower(SearchBox.Text or '')
  for _,tab in pairs(O.Tabs) do
